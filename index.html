@@ -202,47 +202,12 @@ function filtrer(){
 <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=800" 
      alt="Maison solaire" 
      style="width:100%; max-width:600px; border-radius:15px; margin:10px 0;">
-
   <br><br>
-<h2>📋 Demander une Étude Solaire Gratuite</h2>
-<p>Remplissez ce formulaire, nous vous répondons sur WhatsApp.</p>
-	<p>Une caution de 10.000 Fc sur nos comptes est récquise pour la validation de votre demaand d'études</p>
 
-<form onsubmit="envoyerWhatsApp(event)" style="max-width:500px; text-align:left; margin:auto;">
-  <label>Votre Nom :</label><br>
-  <input id="nom" type="text" placeholder="Ex: Jussard Muyumba" required style="width:100%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ccc;"><br>
-  
-  <label>Votre Quartier à Kalemie :</label><br>
-  <input id="quartier" type="text" placeholder="Ex: Lukuga, Katanga, ..." required style="width:100%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ccc;"><br>
-  
-  <label>Ce que vous voulez :</label><br>
-  <select id="besoin" style="width:100%; padding:12px; margin:8px 0; border-radius:8px;">
-    <option>Éclairage maison</option>
-    <option>Charger téléphones + TV</option>
-    <option>Installation complète maison</option>
-    <option>Pour mon commerce</option>
-  </select><br><br>
-  
-  <button type="submit" style="background-color:#25D366; color:white; padding:15px 25px; border:none; border-radius:50px; font-weight:bold; font-size:17px; width:100%; cursor:pointer;">
-    Envoyer sur WhatsApp 📲
-  </button>
-</form>
 
-<script>
-function envoyerWhatsApp(event){
-  event.preventDefault();
-  var nom = document.getElementById('nom').value;
-  var quartier = document.getElementById('quartier').value;
-  var besoin = document.getElementById('besoin').value;
-  var message = "Bonjour InfoTech.Com , je suis " + nom + " du quartier " + quartier + ". Je veux : " + besoin + ". (Depuis le site Solar Detect Kalemie)";
-  var url = "https://wa.me/243816767297?text=" + encodeURIComponent(message);
-  window.open(url, '_blank');
-}
-</script>
+
+	
 </footer>
-
-
-
 <<div id="services" style="max-width:750px; margin:20px auto; padding:20px;">
   <h2 style="text-align:center;">🛠️ Nos Services</h2>
   <p style="text-align:center; color:#666;">2 expertises, 1 seul objectif : vous simplifier la vie à Kalemie.</p>
