@@ -617,7 +617,59 @@ function filtrer(){
    style="display:inline-block; background-color:#25D366; color:white; padding:15px 25px; border-radius:50px; font-weight:bold; text-decoration:none; font-size:18px; margin:20px 0;">
    💬 Contactez-nous sur WhatsApp
 </a>
+<script>
+// --- ETUDE SOLAIRE - CERVEAU DU FORMULAIRE ---
+const APPAREILS = [
+  {nom:"Lampe LED", watts:10},
+  {nom:"TV", watts:100},
+  {nom:"Ventilateur", watts:60},
+  {nom:"Frigo", watts:150},
+  {nom:"Chargeur téléphone", watts:10},
+  {nom:"Ordinateur", watts:120},
+  {nom:"Fer à repasser", watts:1000},
+  {nom:"Pompe à eau", watts:500},
+];
 
+function creerLigne(){
+  let div = document.createElement("div");
+  div.style.cssText = "display:flex; gap:8px; margin-bottom:10px; align-items:center;";
+  let options = APPAREILS.map(a=>`<option value="${a.watts}">${a.nom} - ${a.watts}W</option>`).join("");
+  div.innerHTML = `
+    <select class="app-choix" style="flex:2; padding:14px; border:1px solid #ccc; border-radius:8px; font-size:16px;">${options}</select>
+    <input class="app-qte" type="number" value="1" min="1" style="flex:1; padding:14px; border:1px solid #ccc; border-radius:8px; font-size:16px; text-align:center;">
+    <input class="app-heure" type="number" value="5" min="1" max="24" style="flex:1; padding:14px; border:1px solid #ccc; border-radius:8px; font-size:16px; text-align:center;">
+    <button onclick="this.parentElement.remove()" style="background:#fee2e2; border:none; padding:12px; border-radius:8px; cursor:pointer;">❌</button>
+  `;
+  document.getElementById("liste-appareils").appendChild(div);
+}
+
+function ajouterAppareil(){ creerLigne(); }
+
+function calculerEtude(){
+  let nom = document.getElementById("nomClient").value;
+  let tel = document.getElementById("telClient").value;
+  let totalWh = 0;
+  document.querySelectorAll("#liste-appareils > div").forEach(row=>{
+    let w = parseInt(row.querySelector(".app-choix").value) || 0;
+    let q = parseInt(row.querySelector(".app-qte").value) || 0;
+    let h = parseInt(row.querySelector(".app-heure").value) || 0;
+    totalWh += w * q * h;
+  });
+  if(totalWh === 0){ alert("Ajoute au moins 1 appareil d'abord !"); return; }
+  let panneaux = Math.ceil(totalWh / 800);
+  let batterie = Math.ceil(totalWh / 1200);
+  let res = document.getElementById("resultat-etude");
+  res.style.display = "block";
+  res.innerHTML = `<b style="font-size:19px;">✅ Résultat pour ${nom || "toi"}</b><br><br>
+  ⚡ Consommation par jour : <b>${totalWh} Wh</b><br>
+  ☀️ Il te faut : <b>${panneaux} panneau(x) de 250W</b><br>
+  🔋 Batterie : <b>${batterie} batterie(s) de 100Ah</b><br><br>
+  <a href="https://wa.me/243816767297?text=Bonjour, je veux une étude solaire. Je consomme ${totalWh}Wh par jour. Nom: ${nom} - Tel: ${tel}" style="display:block; background:#25D366; color:white; text-align:center; padding:14px; border-radius:10px; font-weight:bold; text-decoration:none; margin-top:10px;">📲 Envoyer sur WhatsApp</a>`;
+  res.scrollIntoView({behavior:"smooth"});
+}
+
+creerLigne();
+</script>
 	  
 </body>
 </html>
