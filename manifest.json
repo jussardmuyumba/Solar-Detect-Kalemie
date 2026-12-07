@@ -1,7 +1,7 @@
 {
   "name": "Solar Detect Kalemie - InfoTech.Com",
   "short_name": "Solar Detect",
-  "description": "Détection solaire, étude solaire, vérification VRAI ou FAKE et informatique à Kalemie.",
+  "description": "Detection solaire, etude solaire, verification VRAI ou FAKE et informatique a Kalemie.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FFD700",
@@ -9,12 +9,13 @@
   "orientation": "portrait",
   "icons": [
     {
-     "src": "logo.png"
-    "src": "logo2.png"
+      "src": "icône-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-     "src": "icône-192.png"
-"src": "icône-512.png"
+      "src": "icône-512.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ]
