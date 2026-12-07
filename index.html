@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-	<style>
-  body { margin:0 !important; padding:0 !important; width:100% !important; }
-  body > div, body > section, body > footer {
-    max-width: 100% !important;
-    width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    box-sizing: border-box !important;
+		<style>
+			<style>
+@media print{ .no-print{display:none !important;} #form-etude{box-shadow:none !important;} }
+</style>
+  				body { margin:0 !important; padding:0 !important; width:100% !important; }
+  				body > div, body > section, body > footer {
+ 			   max-width: 100% !important;
+ 			   width: 100% !important;
+  				margin-left: 0 !important;
+    			margin-right: 0 !important;
+  				  box-sizing: border-box !important;
   }
+			
 </style>
 <meta charset="UTF-8">
 <title>Solar Detect Kalemie - Detecter le solaire</title>
@@ -551,47 +555,53 @@ function filtrer(){
       <p style="padding:10px; font-weight:bold;">Onduleur CORNWATT + Batterie de stockage</p>
 	    </div>
 
-
-	  
-<!-- DEMANDE D'ETUDE SOLAIRE V2 -->
+<!-- DEMANDE D'ETUDE SOLAIRE V3 - NOUVEAU BLOC CORRIGE -->
 <section style="padding:20px 10px; background:#f0f9f3; text-align:center; width:100%; box-sizing:border-box;">
-  <h2 style="color:#166534;">🔋 Demande d'Étude Solaire</h2>
-  <p>Choisissez vos appareils, nous calculons pour vous.</p>
+  <div id="form-etude" style="max-width:750px; margin:0 auto; background:#fff; padding:20px; border-radius:15px; text-align:left;">
+    <h2 style="text-align:center; color:#166534; margin:0;">🔋 Demande d'Étude Solaire</h2>
+    <p style="text-align:center; color:#555;">Choisissez vos appareils, nous calculons pour vous</p>
 
-  <div style="width:100%; background:white; padding:20px 12px; border-radius:15px; text-align:left; box-sizing:border-box;">
+    <label><b>* Noms Complets Du Client</b></label>
+    <input id="nomClient" type="text" placeholder="Ex : Jussard MUYUMBA KAHAYA" style="width:100%; padding:12px; margin:6px 0 10px 0; border:1px solid #ccc; border-radius:10px;">
 
-    <div style="display:flex; gap:8px; margin-bottom:10px; font-weight:bold; font-size:13px;">
-      <div style="flex:2;">Appareil</div>
-      <div style="flex:1; text-align:center;">Qté</div>
-      <div style="flex:1; text-align:center;">Heures</div>
+    <label><b>* Téléphone WhatsApp Du Client</b></label>
+    <input id="telClient" type="tel" placeholder="Ex : 0816767297" style="width:100%; padding:12px; margin:6px 0 10px 0; border:1px solid #ccc; border-radius:10px;">
+
+    <label><b>* Adresse Complète du Client</b></label>
+    <input id="adresseClient" type="text" placeholder="Ex : KAHITE, Kalemie" style="width:100%; padding:12px; margin:6px 0 14px 0; border:1px solid #ccc; border-radius:10px;">
+
+    <div style="display:flex; gap:8px; font-weight:bold; font-size:12px; margin-bottom:8px; text-align:center;">
+      <span style="flex:2; text-align:left;">* Appareils</span>
+      <span style="flex:1.1;">* Capacité</span>
+      <span style="flex:0.6;">* Qté</span>
+      <span style="flex:0.8;">* Durée</span>
+      <span style="width:36px;">X</span>
     </div>
 
     <div id="liste-appareils"></div>
 
-	      <label style="font-weight:bold; margin-top:15px; display:block;">⚡ Ton installation sera en quoi ? *</label>
-    <select id="typeSysteme" style="width:100%; padding:14px; margin:8px 0 15px 0; border:2px solid #166534; border-radius:10px; font-size:16px; font-weight:bold; box-sizing:border-box; background:#f0fdf4;">
-      <option value="12">🔋 12V - Continu (Petite maison : lampes + chargeurs)</option>
-      <option value="24">🔋 24V - Continu (Maison moyenne : lampes + TV + ventilateur)</option>
-      <option value="48">🔋 48V - Continu (Grande maison : beaucoup d'appareils)</option>
-      <option value="220">⚡ 220V - Alternatif (Avec Convertisseur : Frigo, Fer, Pompe)</option>
-    </select>
+    <button onclick="ajouterAppareil()" class="no-print" style="width:100%; padding:12px; background:#e0f2fe; border:2px dashed #0284c7; color:#0369a1; font-weight:bold; border-radius:10px; cursor:pointer;">+ Ajouter un appareil</button>
 
-    <label style="font-weight:bold; margin-top:15px; display:block;">Nom complet *</label>
-    <input id="nomClient" type="text" placeholder="Ex: Jussard MUYUMBA" style="width:100%; padding:12px; margin:5px 0 12px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;">
+    <div class="no-print" style="display:flex; gap:10px; margin-top:16px;">
+      <button onclick="calculerEtude('DC')" style="flex:1; padding:14px; background:#166534; color:#fff; border:none; border-radius:10px; font-weight:bold; cursor:pointer;">⚡ Calculer en DC</button>
+      <button onclick="calculerEtude('AC')" style="flex:1; padding:14px; background:#1d4ed8; color:#fff; border:none; border-radius:10px; font-weight:bold; cursor:pointer;">🔌 Calculer en AC</button>
+    </div>
 
-    <label style="font-weight:bold; display:block;">Téléphone WhatsApp *</label>
-    <input id="telClient" type="tel" placeholder="Ex: 0816767297" style="width:100%; padding:12px; margin:5px 0 12px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;">
+    <div id="resultat-etude" style="display:none; margin-top:18px; background:#f0fdf4; border:2px solid #166534; border-radius:12px; padding:14px;"></div>
 
-    <label style="font-weight:bold; display:block;">Adresse / Quartier</label>
-    <input id="adresseClient" type="text" placeholder="Ex: KAHITE, Kalemie" style="width:100%; padding:12px; margin:5px 0 15px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;">
+    <div id="actions-pdf" class="no-print" style="display:none; margin-top:12px; gap:10px;">
+      <button onclick="telechargerPDF()" style="flex:1; padding:13px; background:#111827; color:#fff; border:none; border-radius:10px; font-weight:bold; cursor:pointer;">📄 Télécharger le PDF</button>
+      <button onclick="envoyerWhatsApp()" style="flex:1; padding:13px; background:#25D366; color:#fff; border:none; border-radius:10px; font-weight:bold; cursor:pointer;">📲 Envoyer sur WhatsApp</button>
+    </div>
+    <p id="info-pdf" class="no-print" style="display:none; font-size:12px; color:#555; text-align:center;">Après téléchargement, clique sur WhatsApp, tu joins le PDF et tu l'envoies.</p>
 
-    <button onclick="ajouterAppareil()" style="width:100%; background:#e0f2fe; border:1px dashed #0284c7; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;">+ Ajouter un appareil</button>
-
-    <button onclick="calculerEtude()" style="width:100%; background:#16a34a; color:white; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:17px; margin-top:15px; cursor:pointer;">📊 CALCULER MON ÉTUDE</button>
-
-    <div id="resultat-etude" style="display:none; margin-top:20px; background:#f0fdf4; padding:15px; border-radius:10px; border:1px solid #16a34a;"></div>
+    <div style="margin-top:18px; background:#fef9c3; border:1px solid #facc15; border-radius:10px; padding:10px; font-size:12px;">
+      <b>Avis Important :</b> Utilisez chaque appareil selon la durée choisie, sinon risque de coupure. MERCI !!!!
+    </div>
   </div>
 </section>
+<!-- FIN DEMANDE D'ETUDE SOLAIRE V3 -->
+	
 	  
 <!-- La signature du développeur-->
 	  </div>
@@ -626,56 +636,71 @@ function filtrer(){
    💬 Contactez-nous sur WhatsApp
 </a>
 <script>
-// --- ETUDE SOLAIRE - CERVEAU DU FORMULAIRE ---
+<script>
+// --- ETUDE SOLAIRE V3 - NOUVEAU CERVEAU ---
 const APPAREILS = [
-  {nom:"Lampe LED", watts:10},
-  {nom:"TV", watts:100},
-  {nom:"Ventilateur", watts:60},
-  {nom:"Frigo", watts:150},
-  {nom:"Chargeur téléphone", watts:10},
-  {nom:"Ordinateur", watts:120},
-  {nom:"Fer à repasser", watts:1000},
-  {nom:"Pompe à eau", watts:500},
+  {nom:"Lampe LED DC", min:3, max:5, type:"DC"},
+  {nom:"Lampe LED DC", min:5, max:9, type:"DC"},
+  {nom:"Lampe LED DC", min:9, max:12, type:"DC"},
+  {nom:"Ventilateur DC", min:15, max:25, type:"DC"},
+  {nom:"Ventilateur DC", min:25, max:40, type:"DC"},
+  {nom:"TV DC", min:35, max:45, type:"DC"},
+  {nom:"TV DC", min:45, max:65, type:"DC"},
+  {nom:"TV DC", min:65, max:85, type:"DC"},
+  {nom:"Chargeur téléphone DC", min:5, max:10, type:"DC"},
+  {nom:"Radio / Bafl DC", min:10, max:20, type:"DC"},
+  {nom:"Pompe solaire DC", min:60, max:120, type:"DC"},
+  {nom:"Lampe LED AC", min:5, max:9, type:"AC"},
+  {nom:"Lampe LED AC", min:9, max:15, type:"AC"},
+  {nom:"TV AC", min:35, max:45, type:"AC"},
+  {nom:"TV AC", min:45, max:65, type:"AC"},
+  {nom:"TV AC", min:65, max:85, type:"AC"},
+  {nom:"TV AC", min:85, max:120, type:"AC"},
+  {nom:"TV AC", min:120, max:145, type:"AC"},
+  {nom:"TV AC", min:145, max:175, type:"AC"},
+  {nom:"TV AC", min:175, max:250, type:"AC"},
+  {nom:"Ventilateur AC", min:40, max:60, type:"AC"},
+  {nom:"Ventilateur AC", min:60, max:75, type:"AC"},
+  {nom:"Frigo AC", min:100, max:150, type:"AC"},
+  {nom:"Frigo AC", min:150, max:200, type:"AC"},
+  {nom:"Frigo AC", min:200, max:250, type:"AC"},
+  {nom:"Congélateur AC", min:150, max:250, type:"AC"},
+  {nom:"Fer à repasser AC", min:1000, max:1500, type:"AC"},
+  {nom:"Fer à repasser AC", min:1500, max:2000, type:"AC"},
+  {nom:"Ordinateur AC", min:60, max:90, type:"AC"},
+  {nom:"Pompe à eau AC", min:370, max:550, type:"AC"},
+  {nom:"Pompe à eau AC", min:550, max:750, type:"AC"},
+  {nom:"Climatiseur AC", min:900, max:1200, type:"AC"},
+  {nom:"Machine à laver AC", min:400, max:600, type:"AC"},
 ];
-
+let dernierResultat = null;
 function creerLigne(){
+  let container = document.getElementById("liste-appareils");
   let div = document.createElement("div");
-  div.style.cssText = "display:flex; gap:8px; margin-bottom:10px; align-items:center;";
-  let options = APPAREILS.map(a=>`<option value="${a.watts}">${a.nom} - ${a.watts}W</option>`).join("");
-  div.innerHTML = `
-    <select class="app-choix" style="flex:2; padding:14px; border:1px solid #ccc; border-radius:8px; font-size:16px;">${options}</select>
-    <input class="app-qte" type="number" value="1" min="1" style="flex:1; padding:14px; border:1px solid #ccc; border-radius:8px; font-size:16px; text-align:center;">
-    <input class="app-heure" type="number" value="5" min="1" max="24" style="flex:1; padding:14px; border:1px solid #ccc; border-radius:8px; font-size:16px; text-align:center;">
-    <button onclick="this.parentElement.remove()" style="background:#fee2e2; border:none; padding:12px; border-radius:8px; cursor:pointer;">❌</button>
-  `;
-  document.getElementById("liste-appareils").appendChild(div);
+  div.style.cssText = "display:flex; gap:8px; margin-bottom:9px; align-items:center;";
+  let options = "";
+  for(let i=0;i<APPAREILS.length;i++){ let a=APPAREILS[i]; options += '<option value="'+i+'">'+a.nom+' - '+a.min+'W-'+a.max+'W ['+a.type+']</option>'; }
+  div.innerHTML = '<select class="app-choix" style="flex:2; padding:12px; border:1px solid #ccc; border-radius:8px; font-size:13px;">'+options+'</select>'+'<span class="app-capacite" style="flex:1.1; text-align:center; font-size:12px; font-weight:bold; background:#f0fdf4; padding:10px; border-radius:8px; border:1px solid #bbf7d0;">'+APPAREILS[0].max+'W</span>'+'<input class="app-qte" type="number" value="1" min="1" style="flex:0.6; padding:12px; border:1px solid #ccc; border-radius:8px; text-align:center;">'+'<input class="app-heure" type="number" value="5" min="1" max="24" style="flex:0.8; padding:12px; border:1px solid #ccc; border-radius:8px; text-align:center;">'+'<button onclick="this.parentElement.remove()" style="width:36px; background:#fee2e2; border:none; padding:11px; border-radius:8px; cursor:pointer;">❌</button>';
+  div.querySelector(".app-choix").addEventListener("change", function(){ let a=APPAREILS[this.value]; div.querySelector(".app-capacite").textContent = a.max+"W"; });
+  container.appendChild(div);
 }
-
 function ajouterAppareil(){ creerLigne(); }
-
-function calculerEtude(){
-  let nom = document.getElementById("nomClient").value;
-  let tel = document.getElementById("telClient").value;
-  let totalWh = 0;
-  document.querySelectorAll("#liste-appareils > div").forEach(row=>{
-    let w = parseInt(row.querySelector(".app-choix").value) || 0;
-    let q = parseInt(row.querySelector(".app-qte").value) || 0;
-    let h = parseInt(row.querySelector(".app-heure").value) || 0;
-    totalWh += w * q * h;
-  });
-  if(totalWh === 0){ alert("Ajoute au moins 1 appareil d'abord !"); return; }
-  let panneaux = Math.ceil(totalWh / 800);
-  let batterie = Math.ceil(totalWh / 1200);
-  let res = document.getElementById("resultat-etude");
-  res.style.display = "block";
-  res.innerHTML = `<b style="font-size:19px;">✅ Résultat pour ${nom || "toi"}</b><br><br>
-  ⚡ Consommation par jour : <b>${totalWh} Wh</b><br>
-  ☀️ Il te faut : <b>${panneaux} panneau(x) de 250W</b><br>
-  🔋 Batterie : <b>${batterie} batterie(s) de 100Ah</b><br><br>
-  <a href="https://wa.me/243816767297?text=Bonjour, je veux une étude solaire. Je consomme ${totalWh}Wh par jour. Nom: ${nom} - Tel: ${tel}" style="display:block; background:#25D366; color:white; text-align:center; padding:14px; border-radius:10px; font-weight:bold; text-decoration:none; margin-top:10px;">📲 Envoyer sur WhatsApp</a>`;
-  res.scrollIntoView({behavior:"smooth"});
+function calculerEtude(typeCourant){
+  let nom=document.getElementById("nomClient").value; let tel=document.getElementById("telClient").value; let adresse=document.getElementById("adresseClient").value;
+  let totalWh=0, totalW=0, detail="";
+  let lignes=document.querySelectorAll("#liste-appareils > div");
+  for(let k=0;k<lignes.length;k++){ let row=lignes[k]; let a=APPAREILS[parseInt(row.querySelector(".app-choix").value)]; let q=parseInt(row.querySelector(".app-qte").value)||0; let h=parseInt(row.querySelector(".app-heure").value)||0; let wh=a.max*q*h; totalWh+=wh; totalW+=a.max*q; detail+=a.nom+" "+a.min+"-"+a.max+"W ["+a.type+"] x"+q+" - "+h+"h = "+wh+"Wh<br>"; }
+  if(totalWh===0){ alert("Ajoute au moins 1 appareil !"); return; }
+  let perte=typeCourant==="AC"?Math.ceil(totalWh*0.20):0; let totalFinal=totalWh+perte;
+  let nbPanneaux=Math.ceil(totalFinal/800); let puissancePanneaux=nbPanneaux*250; let batterieAh=Math.ceil(totalFinal/24); let nbBatteries=Math.ceil(batterieAh/100); let regulateurA=Math.ceil((puissancePanneaux/24)*1.25); let disjoncteurDC=Math.ceil(regulateurA*1.25); let disjoncteurAC=typeCourant==="AC"?Math.ceil((totalW*1.25)/220):0; let convertisseurQte=typeCourant==="AC"?1:0; let convertisseurW=typeCourant==="AC"?Math.ceil(totalW*1.5):0; let cableMM2=totalW<=500?"2.5":totalW<=1500?"4":totalW<=3000?"6":"10";
+  dernierResultat={nom:nom,tel:tel,adresse:adresse,typeCourant:typeCourant,totalWh:totalWh,perte:perte,totalFinal:totalFinal,totalW:totalW,nbPanneaux:nbPanneaux,puissancePanneaux:puissancePanneaux,nbBatteries:nbBatteries,batterieAh:batterieAh,regulateurA:regulateurA,disjoncteurDC:disjoncteurDC,disjoncteurAC:disjoncteurAC,convertisseurQte:convertisseurQte,convertisseurW:convertisseurW,cableMM2:cableMM2};
+  let res=document.getElementById("resultat-etude"); res.style.display="block";
+  let perteTxt=perte?"+ Perte 20% : <b>"+perte+" Wh</b> = <b>"+totalFinal+" Wh</b>":""; let disjACTxt=typeCourant==="AC"?disjoncteurAC+"A":"0A"; let convTxt=typeCourant==="AC"?convertisseurW+"W":"0W - Pas en DC";
+  res.innerHTML='<h3 style="text-align:center; margin:0 0 10px 0;">📋 RESULTATS - '+typeCourant+'</h3>'+'<p style="font-size:13px;"><b>Client :</b> '+(nom||"-")+' | <b>Tél :</b> '+(tel||"-")+' | <b>Adresse :</b> '+(adresse||"-")+'<br><br>'+detail+'Consommation : <b>'+totalWh+' Wh</b> '+perteTxt+'</p>'+'<table style="width:100%; border-collapse:collapse; font-size:14px; background:#fff;">'+'<tr style="background:#166534; color:#fff;"><th style="padding:8px; border:1px solid #ccc; text-align:left;">Matériel</th><th style="padding:8px; border:1px solid #ccc;">Quantité</th><th style="padding:8px; border:1px solid #ccc;">Puissance</th></tr>'+'<tr><td style="padding:8px; border:1px solid #ccc;">☀️ Panneau solaire</td><td style="padding:8px; border:1px solid #ccc; text-align:center;"><b>'+nbPanneaux+'</b></td><td style="padding:8px; border:1px solid #ccc; text-align:center;">'+puissancePanneaux+'W</td></tr>'+'<tr><td style="padding:8px; border:1px solid #ccc;">🔋 Batteries</td><td style="padding:8px; border:1px solid #ccc; text-align:center;"><b>'+nbBatteries+'</b></td><td style="padding:8px; border:1px solid #ccc; text-align:center;">'+batterieAh+'Ah</td></tr>'+'<tr><td style="padding:8px; border:1px solid #ccc;">🎛️ Régulateur</td><td style="padding:8px; border:1px solid #ccc; text-align:center;"><b>1</b></td><td style="padding:8px; border:1px solid #ccc; text-align:center;">'+regulateurA+'A</td></tr>'+'<tr><td style="padding:8px; border:1px solid #ccc;">🔌 Disjoncteur DC</td><td style="padding:8px; border:1px solid #ccc; text-align:center;"><b>1</b></td><td style="padding:8px; border:1px solid #ccc; text-align:center;">'+disjoncteurDC+'A</td></tr>'+'<tr><td style="padding:8px; border:1px solid #ccc;">🔌 Disjoncteur AC</td><td style="padding:8px; border:1px solid #ccc; text-align:center;"><b>'+(typeCourant==="AC"?1:0)+'</b></td><td style="padding:8px; border:1px solid #ccc; text-align:center;">'+disjACTxt+'</td></tr>'+'<tr><td style="padding:8px; border:1px solid #ccc;">⚡ Convertisseur</td><td style="padding:8px; border:1px solid #ccc; text-align:center;"><b>'+convertisseurQte+'</b></td><td style="padding:8px; border:1px solid #ccc; text-align:center;">'+convTxt+'</td></tr>'+'<tr><td style="padding:8px; border:1px solid #ccc;">🔗 Câble</td><td style="padding:8px; border:1px solid #ccc; text-align:center;"><b>1</b></td><td style="padding:8px; border:1px solid #ccc; text-align:center;">'+cableMM2+' mm²</td></tr>'+'</table>';
+  document.getElementById("actions-pdf").style.display="flex"; document.getElementById("info-pdf").style.display="block"; res.scrollIntoView();
 }
-
+function telechargerPDF(){ if(!dernierResultat){alert("Calcule d'abord !"); return;} window.print(); }
+function envoyerWhatsApp(){ if(!dernierResultat){alert("Calcule d'abord !"); return;} let r=dernierResultat; let msg="Bonjour Jussard, demande etude "+r.typeCourant+"%0ANom: "+r.nom+"%0ATel: "+r.tel+"%0AAdresse: "+r.adresse+"%0AConso: "+r.totalFinal+"Wh/jour%0APanneaux: "+r.nbPanneaux+" x 250W%0ABatteries: "+r.nbBatteries+" x 100Ah%0AConvertisseur: "+r.convertisseurQte+" x "+r.convertisseurW+"W%0AJe joins le PDF."; window.open("https://wa.me/243816767297?text="+msg, "_blank"); }
 creerLigne();
 </script>
 	  
