@@ -826,6 +826,57 @@ function envoyerWhatsApp(){
   window.open("https://wa.me/243816767297?text="+msg, "_blank");
 }
 creerLigne();
-</script>  
+</script> 
+
+<div id="onboarding" style="display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:9999;text-align:center;padding:24px;font-family:sans-serif">
+  <img src="logo.png" style="width:70px;height:70px;border-radius:16px;margin-top:20px">
+
+  <div class="ob-screen">
+    <p style="color:#f5c518;margin-top:30px">Infotech.com vous présente</p>
+    <img src="infotech.jpeg" style="width:100%;max-width:340px;border-radius:16px;margin-top:10px">
+  </div>
+
+  <div class="ob-screen" style="display:none">
+    <h2 style="color:#f5c518;margin-top:40px">Bienvenue sur Solar Detect</h2>
+    <p>Estimez votre installation solaire à Kalemie en quelques secondes.</p>
+  </div>
+
+  <div class="ob-screen" style="display:none">
+    <h2 style="color:#f5c518;margin-top:40px">Comment ça marche ?</h2>
+    <p>1. Choisissez vos appareils<br><br>2. Indiquez vos heures d'utilisation<br><br>3. Obtenez la puissance des panneaux, batteries et onduleur</p>
+  </div>
+
+  <div class="ob-screen" style="display:none">
+    <h2 style="color:#f5c518;margin-top:40px">Prêt à commencer ?</h2>
+    <p>Vos calculs restent sur votre téléphone, même sans connexion.</p>
+  </div>
+
+  <div id="ob-dots" style="font-size:22px;color:#f5c518;margin-top:40px">● ○ ○ ○</div>
+  <button id="ob-btn" onclick="nextScreen()" style="background:#f5c518;color:#000;border:none;padding:15px 40px;border-radius:30px;font-size:18px;font-weight:bold;margin-top:20px;width:85%;max-width:320px">Suivant ➡️</button>
+</div>
+
+<script>
+let obIndex = 0;
+const obScreens = document.querySelectorAll('.ob-screen');
+if (!localStorage.getItem('solar_onboarding_done')) {
+  document.getElementById('onboarding').style.display = 'block';
+}
+function nextScreen() {
+  obScreens[obIndex].style.display = 'none';
+  obIndex++;
+  if (obIndex >= obScreens.length) {
+    localStorage.setItem('solar_onboarding_done', '1');
+    document.getElementById('onboarding').style.display = 'none';
+    return;
+  }
+  obScreens[obIndex].style.display = 'block';
+  document.getElementById('ob-dots').textContent = '● '.repeat(obIndex + 1) + '○ '.repeat(obScreens.length - obIndex - 1);
+  if (obIndex === obScreens.length - 1) {
+    document.getElementById('ob-btn').textContent = 'Commencer ✅';
+  }
+}
+</script>
+
+	
 </body>
 </html>
